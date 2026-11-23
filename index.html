@@ -1,59 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Astintech POS v7 - Dashboard Fixed - Complete - FULL CODE</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>ONPRI POS SYSTEM — Powered by Astin TECH</title>
 <style>
-:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--orange:#f59e0b;--dark:#0f172a;--purple:#7c3aed}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
-header{background:var(--dark);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
-.badge{padding:5px 11px;border-radius:20px;font-size:10.5px;font-weight:800;color:#fff}
-.badge-super{background:#dc2626}.badge-admin{background:#7c3aed}.badge-manager{background:#f59e0b;color:#000}.badge-staff{background:#16a34a}
-.badge-online{background:#22c55e;color:#000}.badge-offline{background:#dc2626;color:#fff}
-nav{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid #e2e8f0}
-button{border:0;border-radius:9px;padding:10px 13px;background:var(--blue);color:white;font-weight:700;cursor:pointer;font-size:13px}
-nav button{white-space:nowrap;background:#e2e8f0;color:var(--ink);font-size:11.5px;padding:9px 11px}nav button.active{background:var(--blue);color:#fff}
-main{padding:14px;max-width:1280px;margin:auto}
-section{display:none}section.active{display:block !important}
-h2{font-size:18px;margin:12px 0}h3{font-size:15px;margin:10px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
-.card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 3px 10px #00000007;margin-bottom:12px;border:1px solid #eef2f7}
-.stat{font-size:22px;font-weight:900;margin-top:6px}
-.muted{color:#64748b;font-size:12px}
-label{display:block;font-size:11.5px;font-weight:700;margin:11px 0 5px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-size:13px}
-textarea{min-height:70px}form button{margin-top:12px;width:100%}
-table{width:100%;border-collapse:collapse;min-width:560px}
-th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #eef2f7;font-size:12px}th{background:#f8fafc;font-weight:800}
-.tablewrap{overflow-x:auto}
-.small{padding:5px 9px;font-size:10.5px;margin:2px;border-radius:7px}.danger{background:var(--red)}.green{background:var(--green)}.orange{background:var(--orange)}.purple{background:var(--purple)}
-.notice{background:#eff6ff;padding:12px;border-radius:9px;font-size:12px;line-height:1.6;border:1px solid #dbeafe}
-footer{text-align:center;color:#64748b;padding:20px;font-size:10.5px;line-height:2}
-.login-wrap{max-width:520px;margin:30px auto;background:#fff;padding:26px;border-radius:16px;box-shadow:0 10px 30px #00000012}
-.bio-box{border:2px dashed #cbd5e1;border-radius:12px;padding:16px;text-align:center;margin:10px 0;background:#f8fafc}
-#receiptArea{display:none}
-@media print{body *{visibility:hidden}#receiptArea,#receiptArea *{visibility:visible}#receiptArea{position:absolute;left:0;top:0;width:80mm;display:block !important;background:#fff;padding:10px;color:#000}}
-.receipt{width:80mm;background:#fff;color:#000;font-family:'Courier New',monospace;font-size:12px;padding:12px;border:1px dashed #000;margin:auto}
-.sync-queue{max-height:240px;overflow:auto;background:#0f172a;color:#22c55e;padding:10px;border-radius:8px;font-family:monospace;font-size:11px}
-.step{border-left:4px solid var(--blue);padding:10px 14px;background:#f8fafc;margin:8px 0;border-radius:0 8px 8px 0}
+  :root {
+    --bg: #f1f5f9; --surface: #ffffff; --sidebar: #0b1324; --sidebar-hover: #172542;
+    --primary: #2563eb; --primary-dark: #1d4ed8; --success: #16a34a;
+    --warning: #d97706; --danger: #dc2626; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; }
+  .app-shell { display: flex; height: 100vh; width: 100vw; }
+
+  /* Sidebar */
+  .sidebar { width: 258px; background: var(--sidebar); color: #fff; display: flex; flex-direction: column; flex-shrink: 0; }
+  .brand { padding: 14px 16px; border-bottom: 1px solid #1e293b; }
+  .brand h1 { font-size: 15.5px; font-weight: 900; letter-spacing: .5px; display: flex; align-items: center; justify-content: space-between; }
+  .brand small { display: block; font-size: 10.5px; color: #94a3b8; margin-top: 3px; line-height: 1.35; }
+  .brand small b { color: #e2e8f0; }
+  .brand span.badge { font-size: 9.5px; background: var(--primary); padding: 2px 7px; border-radius: 99px; font-weight: 700; }
+  .biz-switcher { padding: 10px 14px; border-bottom: 1px solid #1e293b; }
+  .biz-switcher label { display: block; font-size: 10px; text-transform: uppercase; color: #94a3b8; margin-bottom: 4px; }
+  .biz-switcher select { width: 100%; background: #172542; color: #fff; border: 1px solid #334155; padding: 8px; border-radius: 6px; font-size: 12.5px; font-weight: 600; }
+  .nav { flex: 1; padding: 8px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+  .nav-btn { width: 100%; text-align: left; background: transparent; border: none; color: #cbd5e1; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; white-space: nowrap; }
+  .nav-btn:hover { background: var(--sidebar-hover); color: #fff; }
+  .nav-btn.active { background: var(--primary); color: #fff; font-weight: 700; }
+  .nav-btn.locked { opacity: .45; }
+  .user-box { padding: 10px 14px; border-bottom: 1px solid #1e293b; background: #070d19; }
+  .user-box small { display: block; color: #94a3b8; font-size: 10.5px; margin-bottom: 4px; }
+  .user-box select { width: 100%; background: #172542; color: #fff; border: 1px solid #334155; padding: 7px 8px; border-radius: 6px; font-size: 12px; }
+  .astin-footer { padding: 10px 14px; border-top: 1px solid #1e293b; background: #070d19; font-size: 11px; color: #94a3b8; line-height: 1.45; }
+  .astin-footer b { color: #fff; }
+  .astin-footer a { color: #60a5fa; text-decoration: none; font-weight: 700; }
+
+  /* Main Area */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .topbar-title h2 { font-size: 16px; font-weight: 800; }
+  .topbar-title p { font-size: 11.5px; color: var(--muted); }
+  .topbar-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .pill { padding: 4px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #e2e8f0; color: #334155; }
+  .pill.green { background: #dcfce7; color: #166534; }
+  .pill.amber { background: #fef3c7; color: #92400e; }
+  .pill.red { background: #fee2e2; color: #991b1b; }
+  .pill.blue { background: #dbeafe; color: #1e40af; }
+  .content { flex: 1; overflow-y: auto; padding: 14px 16px; }
+
+  /* Buttons & Inputs */
+  .btn { border: none; padding: 9px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-warning { background: var(--warning); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; }
+  input, select { border: 1px solid var(--border); border-radius: 7px; padding: 9px 10px; font-size: 13.5px; outline: none; background: #fff; color: var(--text); }
+  input:focus, select:focus { border-color: var(--primary); }
+
+  /* POS Layout */
+  .pos-layout { display: grid; grid-template-columns: 1fr 375px; gap: 14px; height: calc(100vh - 95px); }
+  .pos-left { display: flex; flex-direction: column; overflow: hidden; }
+  .pos-search-row { display: flex; gap: 7px; margin-bottom: 9px; }
+  .pos-search-row input { flex: 1; min-width: 0; }
+  .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px; flex-shrink: 0; }
+  .cat-tab { padding: 7px 12px; background: #fff; border: 1px solid var(--border); border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .cat-tab.active { background: var(--sidebar); color: #fff; border-color: var(--sidebar); }
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 9px; overflow-y: auto; align-content: start; padding-bottom: 10px; }
+  .prod-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 108px; }
+  .prod-card:active { transform: scale(.98); border-color: var(--primary); }
+  .prod-card.oos { opacity: .45; cursor: not-allowed; }
+  .prod-name { font-weight: 700; font-size: 13px; margin-bottom: 3px; line-height: 1.25; }
+  .prod-meta { font-size: 11px; color: var(--muted); }
+  .prod-price { font-weight: 800; color: var(--primary); font-size: 14px; margin-top: 7px; }
+
+  /* Cart */
+  .pos-cart { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); display: flex; flex-direction: column; overflow: hidden; }
+  .cart-head { padding: 10px 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; background: #f8fafc; }
+  .cart-head-row { display: flex; gap: 6px; align-items: center; }
+  .cart-head-row select, .cart-head-row input { flex: 1; padding: 7px 8px; font-size: 12.5px; }
+  .cart-items { flex: 1; overflow-y: auto; padding: 8px 12px; }
+  .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border); gap: 8px; }
+  .cart-item-info strong { display: block; font-size: 13px; }
+  .cart-item-info small { color: var(--muted); font-size: 11.5px; }
+  .qty-ctrl { display: flex; align-items: center; gap: 4px; }
+  .qty-ctrl button { width: 28px; height: 28px; border: 1px solid var(--border); background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 14px; }
+  .qty-ctrl span { min-width: 22px; text-align: center; font-size: 13px; font-weight: 700; }
+  .cart-foot { padding: 10px 12px; border-top: 1px solid var(--border); background: #f8fafc; }
+  .sum-row { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; color: var(--muted); }
+  .sum-row.total { font-size: 17px; font-weight: 800; color: var(--text); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+  .cart-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-top: 8px; }
+
+  /* Cards & Tables */
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; overflow-x: auto; }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .kpi-val { font-size: 20px; font-weight: 800; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); font-size: 12.5px; white-space: nowrap; }
+  th { background: #f8fafc; font-weight: 700; font-size: 11px; color: var(--muted); text-transform: uppercase; }
+
+  /* Modals */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.58); display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: #fff; border-radius: 12px; width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; padding: 18px; }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+  .modal-header h3 { font-size: 16px; font-weight: 800; }
+  .form-group { margin-bottom: 10px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+  .form-group input, .form-group select { width: 100%; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Receipt */
+  .receipt-box { width: 300px; margin: 0 auto; font-family: 'Courier New', monospace; font-size: 12px; color: #000; background: #fff; padding: 10px; border: 1px dashed #cbd5e1; }
+  .receipt-box .center { text-align: center; }
+  .receipt-box hr { border: none; border-top: 1px dashed #000; margin: 7px 0; }
+  .receipt-row { display: flex; justify-content: space-between; margin: 2px 0; }
+  .qr-grid { display: grid; grid-template-columns: repeat(9, 6px); gap: 1px; width: 62px; margin: 8px auto; padding: 4px; border: 1px solid #000; }
+  .qr-cell { width: 6px; height: 6px; }
+
+  /* Mobile / Android Portrait Responsive */
+  @media (max-width: 900px) {
+    body { height: auto; overflow: auto; }
+    .app-shell { flex-direction: column; height: auto; min-height: 100vh; }
+    .sidebar { width: 100%; }
+    .biz-switcher, .user-box { display: inline-block; width: 50%; vertical-align: top; }
+    .nav { flex-direction: row; overflow-x: auto; padding: 6px 8px; }
+    .nav-btn { width: auto; padding: 8px 11px; font-size: 12px; }
+    .astin-footer { display: none; }
+    .main { overflow: visible; }
+    .content { overflow: visible; padding: 12px; }
+    .pos-layout { grid-template-columns: 1fr; height: auto; }
+    .product-grid { max-height: 340px; }
+  }
+
+  #print-area { display: none; }
+  @media print {
+    body { background: #fff; height: auto; overflow: visible; }
+    .app-shell, .modal-backdrop { display: none !important; }
+    #print-area { display: block !important; width: 80mm; margin: 0; padding: 2mm; }
+    .receipt-box { border: none; width: 100%; padding: 0; }
+  }
 </style>
 </head>
 <body>
-<div id="loginScreen">
-<div class="login-wrap">
-<h2 style="text-align:center;margin:0">Astintech POS v7 - FULL CODE BILA KUKATA</h2>
-<p class="muted" style="text-align:center">DASHBOARD FIXED - COMPLETE - OFFLINE PWA</p>
-<div style="display:flex;gap:8px;justify-content:center;margin:10px 0">
-<span id="connBadgeLogin" class="badge badge-online">ONLINE</span>
-<span class="badge" style="background:#22c55e;color:#000">Dashboard Fixed</span>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>ONPRI POS SYSTEM <span class="badge">PRO</span></h1>
+      <small>Powered by <b>Astin TECH</b> • Helpline: +254707857245</small>
+    </div>
+    <div>
+      <div class="biz-switcher">
+        <label>Business / Branch</label>
+        <select id="bizSelect" onchange="switchBusiness(this.value)"></select>
+      </div><div class="user-box">
+        <small>Staff (PIN Protected)</small>
+        <select id="userSelect" onchange="switchUser(this.value)"></select>
+      </div>
+    </div>
+    <nav class="nav" id="navMenu"></nav>
+    <div class="astin-footer">
+      Powered by <b>Astin TECH</b><br>
+      Helpline: <a href="tel:+254707857245">+254707857245</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h2 id="pageTitle">ONPRI POS Till</h2>
+        <p id="pageSub"></p>
+      </div>
+      <div class="topbar-actions" id="topbarStatus"></div>
+    </header>
+    <section class="content" id="mainContent"></section>
+  </main>
 </div>
-<div class="notice" style="margin:12px 0">
-<b>Login Default</b><br>Username: superadmin<br>Password: Astintech@2026<br>PIN: 1234
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalBody"></div>
 </div>
-<form id="loginForm">
-<label>Username</label><input id="loginUser" required value="superadmin">
-<label>Password</label><input id="loginPass" type="password" required value="Astintech@2026">
-<button type="submit" style="width:100%;background:#16a34a">LOGIN & OPEN DASHBOARD</button>
-</form>
-</div>
-</div>
+<div id="print-area"></div>
+
+<script>
+const STORAGE_KEY = 'onpri_pos_system_v1';
+const BRAND_FOOTER = 'Powered by Astin TECH';
+const BRAND_HELPLINE = '+254707857245';
+
+const uid = (p = 'id') => p + '_' + Math.random().toString(36).slice(2, 9);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayStr = () => new Date().toISOString().slice(0, 10);
+
+function seedData() {
+  const b1 = 'biz_retail', b2 = 'biz_rest', b3 = 'biz_pharm';
+  return {
+    activeBusinessId: b1,
+    activeUserId: 'u_1',
+    businesses: [
+      { id: b1, name: 'Savannah Mart Supermarket', branch: 'Main Branch', type: 'retail', currency: 'KES', taxRate: 16, kraPin: 'P051234567A', mpesaType: 'Till', mpesaNumber: '554433', phone: '0712 345 678', address: 'Kenyatta Ave, Nairobi' },
+      { id: b2, name: 'Nyama & Grill Bistro', branch: 'Westlands', type: 'restaurant', currency: 'KES', taxRate: 16, kraPin: 'P059876543B', mpesaType: 'Paybill', mpesaNumber: '247247 (Acc: GRILL)', phone: '0722 998 877', address: 'Westlands, Nairobi' },
+      { id: b3, name: 'AfyaCare Pharmacy', branch: 'CBD Branch', type: 'pharmacy', currency: 'KES', taxRate: 0, kraPin: 'P051122334C', mpesaType: 'Till', mpesaNumber: '889900', phone: '0733 112 233', address: 'Moi Ave, Mombasa' }
+    ],
+    users: [
+      { id: 'u_1', businessId: b1, name: 'Mary (Owner)', role: 'Owner', pin: '1234' },
+      { id: 'u_2', businessId: b1, name: 'Brian (Manager)', role: 'Manager', pin: '1234' },
+      { id: 'u_3', businessId: b1, name: 'Faith (Cashier)', role: 'Cashier', pin: '' },
+      { id: 'u_4', businessId: b2, name: 'Chef Kamau (Owner)', role: 'Owner', pin: '1234' },
+      { id: 'u_5', businessId: b2, name: 'Grace (Cashier)', role: 'Cashier', pin: '' },
+      { id: 'u_6', businessId: b3, name: 'Dr. Amina (Owner)', role: 'Owner', pin: '1234' }
+    ],
+    products: [
+      { id: 'p_1', businessId: b1, name: 'Fresh Milk 500ml', sku: '1001', category: 'Dairy', costPrice: 52, sellPrice: 65, stock: 48, minStock: 10, expiryDate: '' },
+      { id: 'p_2', businessId: b1, name: 'White Bread 400g', sku: '1002', category: 'Bakery', costPrice: 50, sellPrice: 65, stock: 24, minStock: 8, expiryDate: '' },
+      { id: 'p_3', businessId: b1, name: 'Cooking Oil 1L', sku: '1003', category: 'Pantry', costPrice: 280, sellPrice: 340, stock: 18, minStock: 5, expiryDate: '' },
+      { id: 'p_4', businessId: b1, name: 'Sugar 2kg', sku: '1004', category: 'Pantry', costPrice: 260, sellPrice: 320, stock: 4, minStock: 6, expiryDate: '' },
+      { id: 'p_5', businessId: b1, name: 'Basmati Rice 2kg', sku: '1005', category: 'Grains', costPrice: 380, sellPrice: 460, stock: 20, minStock: 5, expiryDate: '' },
+      { id: 'p_6', businessId: b1, name: 'Soda 500ml', sku: '1006', category: 'Beverages', costPrice: 55, sellPrice: 80, stock: 60, minStock: 12, expiryDate: '' },
+      { id: 'p_7', businessId: b2, name: 'Nyama Choma (1kg)', sku: '2001', category: 'Grill', costPrice: 750, sellPrice: 1300, stock: 25, minStock: 5, expiryDate: '' },
+      { id: 'p_8', businessId: b2, name: 'Grilled Tilapia & Ugali', sku: '2002', category: 'Mains', costPrice: 450, sellPrice: 950, stock: 18, minStock: 4, expiryDate: '' },
+      { id: 'p_9', businessId: b2, name: 'Tusker Lager 500ml', sku: '2003', category: 'Bar', costPrice: 210, sellPrice: 350, stock: 72, minStock: 15, expiryDate: '' },
+      { id: 'p_10', businessId: b2, name: 'Fresh Passion Juice', sku: '2004', category: 'Drinks', costPrice: 90, sellPrice: 250, stock: 30, minStock: 5, expiryDate: '' },
+      { id: 'p_11', businessId: b3, name: 'Paracetamol 500mg Box', sku: '3001', category: 'Pain Relief', costPrice: 80, sellPrice: 150, stock: 40, minStock: 10, expiryDate: '2027-08-15' },
+      { id: 'p_12', businessId: b3, name: 'Amoxicillin 500mg Caps', sku: '3002', category: 'Antibiotics', costPrice: 220, sellPrice: 400, stock: 15, minStock: 5, expiryDate: '2026-12-10' },
+      { id: 'p_13', businessId: b3, name: 'Cough Syrup 100ml', sku: '3003', category: 'Cold & Flu', costPrice: 180, sellPrice: 320, stock: 9, minStock: 5, expiryDate: '202
