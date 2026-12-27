@@ -1,233 +1,280 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>ONPRI POS SYSTEM — Powered by Astin TECH</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONPRI POS System</title>
 <style>
-  :root {
-    --bg: #f1f5f9; --surface: #ffffff; --sidebar: #0b1324; --sidebar-hover: #172542;
-    --primary: #2563eb; --primary-dark: #1d4ed8; --success: #16a34a;
-    --warning: #d97706; --danger: #dc2626; --text: #0f172a; --muted: #64748b;
-    --border: #e2e8f0; --radius: 10px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; }
-  .app-shell { display: flex; height: 100vh; width: 100vw; }
-
-  /* Sidebar */
-  .sidebar { width: 258px; background: var(--sidebar); color: #fff; display: flex; flex-direction: column; flex-shrink: 0; }
-  .brand { padding: 14px 16px; border-bottom: 1px solid #1e293b; }
-  .brand h1 { font-size: 15.5px; font-weight: 900; letter-spacing: .5px; display: flex; align-items: center; justify-content: space-between; }
-  .brand small { display: block; font-size: 10.5px; color: #94a3b8; margin-top: 3px; line-height: 1.35; }
-  .brand small b { color: #e2e8f0; }
-  .brand span.badge { font-size: 9.5px; background: var(--primary); padding: 2px 7px; border-radius: 99px; font-weight: 700; }
-  .biz-switcher { padding: 10px 14px; border-bottom: 1px solid #1e293b; }
-  .biz-switcher label { display: block; font-size: 10px; text-transform: uppercase; color: #94a3b8; margin-bottom: 4px; }
-  .biz-switcher select { width: 100%; background: #172542; color: #fff; border: 1px solid #334155; padding: 8px; border-radius: 6px; font-size: 12.5px; font-weight: 600; }
-  .nav { flex: 1; padding: 8px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
-  .nav-btn { width: 100%; text-align: left; background: transparent; border: none; color: #cbd5e1; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; white-space: nowrap; }
-  .nav-btn:hover { background: var(--sidebar-hover); color: #fff; }
-  .nav-btn.active { background: var(--primary); color: #fff; font-weight: 700; }
-  .nav-btn.locked { opacity: .45; }
-  .user-box { padding: 10px 14px; border-bottom: 1px solid #1e293b; background: #070d19; }
-  .user-box small { display: block; color: #94a3b8; font-size: 10.5px; margin-bottom: 4px; }
-  .user-box select { width: 100%; background: #172542; color: #fff; border: 1px solid #334155; padding: 7px 8px; border-radius: 6px; font-size: 12px; }
-  .astin-footer { padding: 10px 14px; border-top: 1px solid #1e293b; background: #070d19; font-size: 11px; color: #94a3b8; line-height: 1.45; }
-  .astin-footer b { color: #fff; }
-  .astin-footer a { color: #60a5fa; text-decoration: none; font-weight: 700; }
-
-  /* Main Area */
-  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-  .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .topbar-title h2 { font-size: 16px; font-weight: 800; }
-  .topbar-title p { font-size: 11.5px; color: var(--muted); }
-  .topbar-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .pill { padding: 4px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #e2e8f0; color: #334155; }
-  .pill.green { background: #dcfce7; color: #166534; }
-  .pill.amber { background: #fef3c7; color: #92400e; }
-  .pill.red { background: #fee2e2; color: #991b1b; }
-  .pill.blue { background: #dbeafe; color: #1e40af; }
-  .content { flex: 1; overflow-y: auto; padding: 14px 16px; }
-
-  /* Buttons & Inputs */
-  .btn { border: none; padding: 9px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
-  .btn:disabled { opacity: .45; cursor: not-allowed; }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-success { background: var(--success); color: #fff; }
-  .btn-warning { background: var(--warning); color: #fff; }
-  .btn-danger { background: var(--danger); color: #fff; }
-  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-  .btn-sm { padding: 6px 10px; font-size: 12px; }
-  input, select { border: 1px solid var(--border); border-radius: 7px; padding: 9px 10px; font-size: 13.5px; outline: none; background: #fff; color: var(--text); }
-  input:focus, select:focus { border-color: var(--primary); }
-
-  /* POS Layout */
-  .pos-layout { display: grid; grid-template-columns: 1fr 375px; gap: 14px; height: calc(100vh - 95px); }
-  .pos-left { display: flex; flex-direction: column; overflow: hidden; }
-  .pos-search-row { display: flex; gap: 7px; margin-bottom: 9px; }
-  .pos-search-row input { flex: 1; min-width: 0; }
-  .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px; flex-shrink: 0; }
-  .cat-tab { padding: 7px 12px; background: #fff; border: 1px solid var(--border); border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-  .cat-tab.active { background: var(--sidebar); color: #fff; border-color: var(--sidebar); }
-  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 9px; overflow-y: auto; align-content: start; padding-bottom: 10px; }
-  .prod-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 108px; }
-  .prod-card:active { transform: scale(.98); border-color: var(--primary); }
-  .prod-card.oos { opacity: .45; cursor: not-allowed; }
-  .prod-name { font-weight: 700; font-size: 13px; margin-bottom: 3px; line-height: 1.25; }
-  .prod-meta { font-size: 11px; color: var(--muted); }
-  .prod-price { font-weight: 800; color: var(--primary); font-size: 14px; margin-top: 7px; }
-
-  /* Cart */
-  .pos-cart { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); display: flex; flex-direction: column; overflow: hidden; }
-  .cart-head { padding: 10px 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; background: #f8fafc; }
-  .cart-head-row { display: flex; gap: 6px; align-items: center; }
-  .cart-head-row select, .cart-head-row input { flex: 1; padding: 7px 8px; font-size: 12.5px; }
-  .cart-items { flex: 1; overflow-y: auto; padding: 8px 12px; }
-  .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border); gap: 8px; }
-  .cart-item-info strong { display: block; font-size: 13px; }
-  .cart-item-info small { color: var(--muted); font-size: 11.5px; }
-  .qty-ctrl { display: flex; align-items: center; gap: 4px; }
-  .qty-ctrl button { width: 28px; height: 28px; border: 1px solid var(--border); background: #f8fafc; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 14px; }
-  .qty-ctrl span { min-width: 22px; text-align: center; font-size: 13px; font-weight: 700; }
-  .cart-foot { padding: 10px 12px; border-top: 1px solid var(--border); background: #f8fafc; }
-  .sum-row { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; color: var(--muted); }
-  .sum-row.total { font-size: 17px; font-weight: 800; color: var(--text); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
-  .cart-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-top: 8px; }
-
-  /* Cards & Tables */
-  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 14px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 14px; }
-  .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; overflow-x: auto; }
-  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
-  .kpi-val { font-size: 20px; font-weight: 800; }
-  .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
-  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); font-size: 12.5px; white-space: nowrap; }
-  th { background: #f8fafc; font-weight: 700; font-size: 11px; color: var(--muted); text-transform: uppercase; }
-
-  /* Modals */
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.58); display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px; }
-  .modal-backdrop.open { display: flex; }
-  .modal { background: #fff; border-radius: 12px; width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; padding: 18px; }
-  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
-  .modal-header h3 { font-size: 16px; font-weight: 800; }
-  .form-group { margin-bottom: 10px; }
-  .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #334155; }
-  .form-group input, .form-group select { width: 100%; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-  /* Receipt */
-  .receipt-box { width: 300px; margin: 0 auto; font-family: 'Courier New', monospace; font-size: 12px; color: #000; background: #fff; padding: 10px; border: 1px dashed #cbd5e1; }
-  .receipt-box .center { text-align: center; }
-  .receipt-box hr { border: none; border-top: 1px dashed #000; margin: 7px 0; }
-  .receipt-row { display: flex; justify-content: space-between; margin: 2px 0; }
-  .qr-grid { display: grid; grid-template-columns: repeat(9, 6px); gap: 1px; width: 62px; margin: 8px auto; padding: 4px; border: 1px solid #000; }
-  .qr-cell { width: 6px; height: 6px; }
-
-  /* Mobile / Android Portrait Responsive */
-  @media (max-width: 900px) {
-    body { height: auto; overflow: auto; }
-    .app-shell { flex-direction: column; height: auto; min-height: 100vh; }
-    .sidebar { width: 100%; }
-    .biz-switcher, .user-box { display: inline-block; width: 50%; vertical-align: top; }
-    .nav { flex-direction: row; overflow-x: auto; padding: 6px 8px; }
-    .nav-btn { width: auto; padding: 8px 11px; font-size: 12px; }
-    .astin-footer { display: none; }
-    .main { overflow: visible; }
-    .content { overflow: visible; padding: 12px; }
-    .pos-layout { grid-template-columns: 1fr; height: auto; }
-    .product-grid { max-height: 340px; }
-  }
-
-  #print-area { display: none; }
-  @media print {
-    body { background: #fff; height: auto; overflow: visible; }
-    .app-shell, .modal-backdrop { display: none !important; }
-    #print-area { display: block !important; width: 80mm; margin: 0; padding: 2mm; }
-    .receipt-box { border: none; width: 100%; padding: 0; }
-  }
+*{box-sizing:border-box;margin:0;font-family:Arial,sans-serif}
+body{background:#000;color:#fff}
+button{cursor:pointer}
+input,select,textarea{width:100%;padding:11px;margin:5px 0;background:#111;color:#fff;border:1px solid #8a6d1d;border-radius:8px}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:240px;padding:20px;border-right:1px solid #8a6d1d}
+.logo{color:#f5c518;font-size:26px;font-weight:900}
+.small{color:#aaa;font-size:12px;margin:6px 0 18px;line-height:1.6}
+.nav{width:100%;text-align:left;padding:11px;margin:4px 0;background:transparent;color:#fff;border:0;border-radius:8px;text-transform:capitalize}
+.nav.active{background:#f5c518;color:#000;font-weight:bold}
+.main{flex:1;padding:24px;overflow-x:hidden}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.card{background:#0a0a0a;border:1px solid #8a6d1d;border-radius:12px;padding:16px;color:#fff;text-align:left;margin-bottom:12px}
+.gold{color:#f5c518;font-weight:900}
+.btn{background:#f5c518;color:#000;font-weight:bold;border:0;padding:12px 18px;border-radius:8px;margin:8px 6px 8px 0}
+.btn2{background:#222;color:#fff}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #222}
+.pos{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+h2{margin-bottom:18px;text-transform:capitalize}
+@media(max-width:768px){.layout{flex-direction:column}.sidebar{width:100%}.pos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<div class="app-shell">
+<div class="layout">
   <aside class="sidebar">
-    <div class="brand">
-      <h1>ONPRI POS SYSTEM <span class="badge">PRO</span></h1>
-      <small>Powered by <b>Astin TECH</b> • Helpline: +254707857245</small>
-    </div>
-    <div>
-      <div class="biz-switcher">
-        <label>Business / Branch</label>
-        <select id="bizSelect" onchange="switchBusiness(this.value)"></select>
-      </div><div class="user-box">
-        <small>Staff (PIN Protected)</small>
-        <select id="userSelect" onchange="switchUser(this.value)"></select>
-      </div>
-    </div>
-    <nav class="nav" id="navMenu"></nav>
-    <div class="astin-footer">
-      Powered by <b>Astin TECH</b><br>
-      Helpline: <a href="tel:+254707857245">+254707857245</a>
-    </div>
+    <div class="logo">ONPRI POS</div>
+    <p class="small">Powered by Astintech<br>Migration by Pyrotech<br>+254 707 857 245</p>
+    <select id="businessSelect" onchange="changeBusiness(this.value)"></select>
+    <div id="nav"></div>
   </aside>
-
-  <main class="main">
-    <header class="topbar">
-      <div class="topbar-title">
-        <h2 id="pageTitle">ONPRI POS Till</h2>
-        <p id="pageSub"></p>
-      </div>
-      <div class="topbar-actions" id="topbarStatus"></div>
-    </header>
-    <section class="content" id="mainContent"></section>
-  </main>
+  <main class="main" id="app"></main>
 </div>
-
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal" id="modalBody"></div>
-</div>
-<div id="print-area"></div>
 
 <script>
-const STORAGE_KEY = 'onpri_pos_system_v1';
-const BRAND_FOOTER = 'Powered by Astin TECH';
-const BRAND_HELPLINE = '+254707857245';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const money=n=>"KES "+Number(n||0).toLocaleString();
+const MODULES={
+ customers:["name","phone","balance","points"],
+ suppliers:["name","phone","balance"],
+ purchases:["supplier","product","qty","cost","status"],
+ expenses:["title","category","amount","method"],
+ employees:["name","phone","role","department","salary"],
+ rooms:["room","type","price","status","guest"],
+ tables:["table","waiter","order","amount","status"]
+};
+let db;
+try{db=JSON.parse(localStorage.getItem("onpri_pos_html"));}catch(e){}
+if(!db||!db.businesses)db={
+ businesses:[{id:"b1",name:"My Business",type:"Retail",branch:"Main"}],
+ products:[],sales:[],customers:[],suppliers:[],purchases:[],
+ expenses:[],employees:[],rooms:[],tables:[]
+};
+let businessId=db.businesses[0].id, view="dashboard", cart=[];
 
-const uid = (p = 'id') => p + '_' + Math.random().toString(36).slice(2, 9);
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const todayStr = () => new Date().toISOString().slice(0, 10);
+function save(){localStorage.setItem("onpri_pos_html",JSON.stringify(db));}
+function mine(k){return (db[k]||[]).filter(r=>!r.businessId||r.businessId===businessId);}
+function business(){return db.businesses.find(b=>b.id===businessId)||db.businesses[0];}
+function changeBusiness(id){businessId=id;cart=[];render();}
+function setView(v){view=v;render();}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
-function seedData() {
-  const b1 = 'biz_retail', b2 = 'biz_rest', b3 = 'biz_pharm';
-  return {
-    activeBusinessId: b1,
-    activeUserId: 'u_1',
-    businesses: [
-      { id: b1, name: 'Savannah Mart Supermarket', branch: 'Main Branch', type: 'retail', currency: 'KES', taxRate: 16, kraPin: 'P051234567A', mpesaType: 'Till', mpesaNumber: '554433', phone: '0712 345 678', address: 'Kenyatta Ave, Nairobi' },
-      { id: b2, name: 'Nyama & Grill Bistro', branch: 'Westlands', type: 'restaurant', currency: 'KES', taxRate: 16, kraPin: 'P059876543B', mpesaType: 'Paybill', mpesaNumber: '247247 (Acc: GRILL)', phone: '0722 998 877', address: 'Westlands, Nairobi' },
-      { id: b3, name: 'AfyaCare Pharmacy', branch: 'CBD Branch', type: 'pharmacy', currency: 'KES', taxRate: 0, kraPin: 'P051122334C', mpesaType: 'Till', mpesaNumber: '889900', phone: '0733 112 233', address: 'Moi Ave, Mombasa' }
-    ],
-    users: [
-      { id: 'u_1', businessId: b1, name: 'Mary (Owner)', role: 'Owner', pin: '1234' },
-      { id: 'u_2', businessId: b1, name: 'Brian (Manager)', role: 'Manager', pin: '1234' },
-      { id: 'u_3', businessId: b1, name: 'Faith (Cashier)', role: 'Cashier', pin: '' },
-      { id: 'u_4', businessId: b2, name: 'Chef Kamau (Owner)', role: 'Owner', pin: '1234' },
-      { id: 'u_5', businessId: b2, name: 'Grace (Cashier)', role: 'Cashier', pin: '' },
-      { id: 'u_6', businessId: b3, name: 'Dr. Amina (Owner)', role: 'Owner', pin: '1234' }
-    ],
-    products: [
-      { id: 'p_1', businessId: b1, name: 'Fresh Milk 500ml', sku: '1001', category: 'Dairy', costPrice: 52, sellPrice: 65, stock: 48, minStock: 10, expiryDate: '' },
-      { id: 'p_2', businessId: b1, name: 'White Bread 400g', sku: '1002', category: 'Bakery', costPrice: 50, sellPrice: 65, stock: 24, minStock: 8, expiryDate: '' },
-      { id: 'p_3', businessId: b1, name: 'Cooking Oil 1L', sku: '1003', category: 'Pantry', costPrice: 280, sellPrice: 340, stock: 18, minStock: 5, expiryDate: '' },
-      { id: 'p_4', businessId: b1, name: 'Sugar 2kg', sku: '1004', category: 'Pantry', costPrice: 260, sellPrice: 320, stock: 4, minStock: 6, expiryDate: '' },
-      { id: 'p_5', businessId: b1, name: 'Basmati Rice 2kg', sku: '1005', category: 'Grains', costPrice: 380, sellPrice: 460, stock: 20, minStock: 5, expiryDate: '' },
-      { id: 'p_6', businessId: b1, name: 'Soda 500ml', sku: '1006', category: 'Beverages', costPrice: 55, sellPrice: 80, stock: 60, minStock: 12, expiryDate: '' },
-      { id: 'p_7', businessId: b2, name: 'Nyama Choma (1kg)', sku: '2001', category: 'Grill', costPrice: 750, sellPrice: 1300, stock: 25, minStock: 5, expiryDate: '' },
-      { id: 'p_8', businessId: b2, name: 'Grilled Tilapia & Ugali', sku: '2002', category: 'Mains', costPrice: 450, sellPrice: 950, stock: 18, minStock: 4, expiryDate: '' },
-      { id: 'p_9', businessId: b2, name: 'Tusker Lager 500ml', sku: '2003', category: 'Bar', costPrice: 210, sellPrice: 350, stock: 72, minStock: 15, expiryDate: '' },
-      { id: 'p_10', businessId: b2, name: 'Fresh Passion Juice', sku: '2004', category: 'Drinks', costPrice: 90, sellPrice: 250, stock: 30, minStock: 5, expiryDate: '' },
-      { id: 'p_11', businessId: b3, name: 'Paracetamol 500mg Box', sku: '3001', category: 'Pain Relief', costPrice: 80, sellPrice: 150, stock: 40, minStock: 10, expiryDate: '2027-08-15' },
-      { id: 'p_12', businessId: b3, name: 'Amoxicillin 500mg Caps', sku: '3002', category: 'Antibiotics', costPrice: 220, sellPrice: 400, stock: 15, minStock: 5, expiryDate: '2026-12-10' },
-      { id: 'p_13', businessId: b3, name: 'Cough Syrup 100ml', sku: '3003', category: 'Cold & Flu', costPrice: 180, sellPrice: 320, stock: 9, minStock: 5, expiryDate: '202
+function render(){
+ save();
+ document.getElementById("businessSelect").innerHTML=
+  db.businesses.map(b=>`<option value="${b.id}" ${b.id===businessId?"selected":""}>${esc(b.name)}</option>`).join("");
+ const nav=["dashboard","pos","inventory","sales",...Object.keys(MODULES),"reports","pyrotech migration","businesses"];
+ document.getElementById("nav").innerHTML=nav.map(n=>
+  `<button class="nav ${view===n?"active":""}" onclick="setView('${n}')">${n}</button>`).join("");
+
+ const sales=mine("sales");
+ const revenue=sales.reduce((a,s)=>a+ +s.total,0);
+ const profit=sales.reduce((a,s)=>a+ +s.profit,0);
+ const expenses=mine("expenses").reduce((a,e)=>a+ +e.amount,0);
+ let html=`<h2>${esc(business().name)} - ${view}</h2>`;
+
+ if(view==="dashboard"){
+  const cards=[["Revenue",money(revenue)],["Profit",money(profit)],["Expenses",money(expenses)],
+   ["Net Profit",money(profit-expenses)],["Sales",sales.length],["Products",mine("products").length],
+   ["Customers",mine("customers").length],["Employees",mine("employees").length]];
+  html+=`<div class="grid">${cards.map(c=>`<div class="card"><p>${c[0]}</p><h3 class="gold">${c[1]}</h3></div>`).join("")}</div>`;
+ }
+
+ if(view==="pos"){
+  const subtotal=cart.reduce((a,c)=>a+ +c.product.price*c.qty,0);
+  const vat=Math.round(subtotal*0.16),total=subtotal+vat;
+  html+=`<div class="pos"><div>
+   <input placeholder="Search product..." oninput="renderProducts(this.value)">
+   <div class="grid" id="products"></div></div>
+   <div class="card"><h3 class="gold">CART</h3>
+   ${cart.map(c=>`<div class="row"><span>${esc(c.product.name)} x${c.qty}</span><b>${money(+c.product.price*c.qty)}</b></div>`).join("")}
+   <input id="customer" value="Walk-in Customer">
+   <select id="method"><option>M-Pesa</option><option>Cash</option><option>Card</option><option>Bank</option><option>Credit</option></select>
+   <div class="row"><span>VAT 16%</span><span>${money(vat)}</span></div>
+   <div class="row"><b>Total</b><b class="gold">${money(total)}</b></div>
+   <button class="btn" style="width:100%" onclick="checkout()">COMPLETE SALE</button>
+   <button class="btn btn2" style="width:100%" onclick="cart=[];render()">Clear Cart</button>
+   </div></div>`;
+  document.getElementById("app").innerHTML=html;renderProducts("");return;
+ }
+
+ if(view==="inventory"){
+  html+=["name","sku","category","price","cost","stock","expiry"].map(f=>`<input id="f_${f}" placeholder="${f}">`).join("");
+  html+=`<button class="btn" onclick="addProduct()">+ Add Product</button>`;
+  html+=mine("products").map(p=>`<div class="row"><span>${esc(p.name)} (${esc(p.sku)})</span><span>${money(p.price)} | Stock ${p.stock}</span></div>`).join("");
+ }
+
+ if(view==="sales"){
+  html+=sales.map(s=>`<div class="card"><div class="row"><b>${money(s.total)}</b><span class="gold">${esc(s.method)}</span></div>
+   <small>${esc(s.items)} | ${esc(s.customer)} | ${esc(s.date)}</small></div>`).join("")||"<p>No sales yet.</p>";
+ }
+
+ if(MODULES[view]){
+  html+=MODULES[view].map(f=>`<input id="f_${f}" placeholder="${f}">`).join("");
+  html+=`<button class="btn" onclick="addModule('${view}')">+ Add ${view}</button>`;
+  html+=mine(view).map(r=>`<div class="row"><span>${MODULES[view].map(f=>esc(r[f])).filter(Boolean).join(" | ")}</span></div>`).join("");
+ }
+
+ if(view==="reports"){
+  html+=`<div class="card"><p>Revenue: <b class="gold">${money(revenue)}</b></p>
+   <p>Gross Profit: ${money(profit)}</p><p>Expenses: ${money(expenses)}</p>
+   <p>Net Profit: <b class="gold">${money(profit-expenses)}</b></p>
+   <button class="btn" onclick="exportCSV()">Export Sales CSV</button></div>`;
+ }
+
+ if(view==="pyrotech migration"){
+  html+=`
+  <div class="card"><h3 class="gold">PYROTECH MIGRATION</h3>
+  <p class="small">Data transfer from one POS to another. Backup, restore, and import old POS data into ONPRI POS.</p></div>
+
+  <div class="card"><h3>1. Full Backup / Export</h3>
+  <p class="small">Download all businesses, products, sales, customers and records.</p>
+  <button class="btn" onclick="pyrotechExport()">Download Full Backup (JSON)</button>
+  <button class="btn btn2" onclick="pyrotechExportProducts()">Export Products CSV</button>
+  <button class="btn btn2" onclick="pyrotechExportCustomers()">Export Customers CSV</button></div>
+
+  <div class="card"><h3>2. Restore / Import Backup</h3>
+  <p class="small">Upload a Pyrotech JSON backup from another ONPRI POS.</p>
+  <input type="file" id="importJson" accept=".json">
+  <button class="btn" onclick="pyrotechImport()">Import Backup</button></div>
+
+  <div class="card"><h3>3. Import From Old POS (CSV)</h3>
+  <p class="small">Products CSV columns: name,sku,category,price,cost,stock<br>
+  Customers CSV columns: name,phone,balance,points</p>
+  <label>Products CSV</label><input type="file" id="importProducts" accept=".csv">
+  <button class="btn" onclick="pyrotechImportCSV('products')">Import Products</button>
+  <label>Customers CSV</label><input type="file" id="importCustomers" accept=".csv">
+  <button class="btn" onclick="pyrotechImportCSV('customers')">Import Customers</button></div>
+
+  <div class="card"><h3>4. Transfer Between Businesses</h3>
+  <p class="small">Copy products and customers from current business to another business.</p>
+  <select id="transferTo">${db.businesses.filter(b=>b.id!==businessId)
+    .map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join("")}</select>
+  <button class="btn" onclick="pyrotechTransfer()">Transfer Products + Customers</button></div>`;
+ }
+
+ if(view==="businesses"){
+  html+=`<input id="b_name" placeholder="Business name">
+   <select id="b_type">${["Retail","Supermarket","Hotel","Restaurant","Bar","Salon","Pharmacy","Clinic","Hardware","School","Wholesale","Other"].map(t=>`<option>${t}</option>`).join("")}</select>
+   <input id="b_branch" placeholder="Branch">
+   <button class="btn" onclick="addBusiness()">+ Add Business</button>`;
+  html+=db.businesses.map(b=>`<div class="row"><span>${esc(b.name)}</span><span>${esc(b.type)} | ${esc(b.branch)}</span></div>`).join("");
+ }
+
+ document.getElementById("app").innerHTML=html;
+}
+
+function renderProducts(q){
+ const list=mine("products").filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));
+ document.getElementById("products").innerHTML=list.map(p=>
+  `<button class="card" onclick="addToCart('${p.id}')"><b>${esc(p.name)}</b>
+   <p class="gold">${money(p.price)}</p><small>Stock: ${p.stock}</small></button>`).join("")
+  ||"<p>No products. Add in Inventory.</p>";
+}
+function addToCart(id){
+ const p=db.products.find(x=>x.id===id);
+ if(+p.stock<=0)return alert("Out of stock");
+ const f=cart.find(c=>c.product.id===id);
+ f?f.qty++:cart.push({product:p,qty:1});render();
+}
+function checkout(){
+ if(!cart.length)return alert("Cart is empty");
+ const subtotal=cart.reduce((a,c)=>a+ +c.product.price*c.qty,0);
+ const total=subtotal+Math.round(subtotal*0.16);
+ const profit=cart.reduce((a,c)=>a+(+c.product.price-+c.product.cost)*c.qty,0);
+ cart.forEach(c=>{const p=db.products.find(x=>x.id===c.product.id);if(p)p.stock=+p.stock-c.qty;});
+ db.sales.unshift({id:uid(),businessId,total,profit,
+  method:document.getElementById("method").value,
+  customer:document.getElementById("customer").value,
+  items:cart.map(c=>`${c.product.name} x${c.qty}`).join(", "),
+  date:new Date().toLocaleString()});
+ alert("ONPRI POS\nTOTAL: "+money(total));cart=[];render();
+}
+function formData(fields){
+ const row={id:uid(),businessId};
+ fields.forEach(f=>row[f]=document.getElementById("f_"+f).value);return row;
+}
+function addProduct(){
+ const row=formData(["name","sku","category","price","cost","stock","expiry"]);
+ if(!row.name||!row.price)return alert("Enter name and price");
+ db.products.unshift(row);render();
+}
+function addModule(k){db[k].unshift(formData(MODULES[k]));render();}
+function addBusiness(){
+ const name=document.getElementById("b_name").value;
+ if(!name)return alert("Enter business name");
+ const b={id:uid(),name,type:document.getElementById("b_type").value,
+  branch:document.getElementById("b_branch").value||"Main"};
+ db.businesses.push(b);businessId=b.id;render();
+}
+function download(name,content,type){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();
+}
+function exportCSV(){
+ download("onpri-sales.csv","Date,Items,Customer,Method,Total,Profit\n"+
+  mine("sales").map(s=>`"${s.date}","${s.items}","${s.customer}",${s.method},${s.total},${s.profit}`).join("\n"),"text/csv");
+}
+
+/* PYROTECH MIGRATION */
+function pyrotechExport(){
+ download("pyrotech-onpri-backup.json",
+  JSON.stringify({system:"ONPRI POS",migration:"Pyrotech",exportedAt:new Date().toISOString(),data:db},null,2),
+  "application/json");
+}
+function pyrotechExportProducts(){
+ download("pyrotech-products.csv","name,sku,category,price,cost,stock\n"+
+  mine("products").map(p=>[p.name,p.sku,p.category,p.price,p.cost,p.stock].join(",")).join("\n"),"text/csv");
+}
+function pyrotechExportCustomers(){
+ download("pyrotech-customers.csv","name,phone,balance,points\n"+
+  mine("customers").map(c=>[c.name,c.phone,c.balance,c.points].join(",")).join("\n"),"text/csv");
+}
+function pyrotechImport(){
+ const file=document.getElementById("importJson").files[0];
+ if(!file)return alert("Choose backup file");
+ if(!confirm("This will replace current POS data. Continue?"))return;
+ file.text().then(text=>{
+  const parsed=JSON.parse(text);
+  db=parsed.data||parsed;
+  businessId=db.businesses[0].id;cart=[];render();
+  alert("Pyrotech migration complete.");
+ }).catch(()=>alert("Invalid backup file"));
+}
+function pyrotechImportCSV(key){
+ const input=document.getElementById(key==="products"?"importProducts":"importCustomers");
+ const file=input.files[0];
+ if(!file)return alert("Choose CSV file");
+ file.text().then(text=>{
+  const lines=text.trim().split(/\r?\n/);
+  const headers=lines[0].split(",").map(h=>h.trim());
+  let count=0;
+  lines.slice(1).forEach(line=>{
+   if(!line.trim())return;
+   const values=line.split(",").map(v=>v.trim());
+   const row={id:uid(),businessId};
+   headers.forEach((h,i)=>row[h]=values[i]||"");
+   db[key].unshift(row);count++;
+  });
+  render();alert(`Pyrotech imported ${count} ${key}.`);
+ });
+}
+function pyrotechTransfer(){
+ const to=document.getElementById("transferTo").value;
+ if(!to)return alert("Add another business first");
+ ["products","customers"].forEach(key=>{
+  mine(key).forEach(r=>db[key].unshift({...r,id:uid(),businessId:to}));
+ });
+ render();alert("Pyrotech transfer complete.");
+}
+render();
+</script>
+</body>
+</html>
